@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-arcade-game-20261201-2000/hellolucyheart/lumen-drift/rank.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 [![reward](https://make.fun/badge/best-arcade-game-20261201-2000/hellolucyheart/lumen-drift/reward.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 
-**Lumen Drift** is an original arcade game: you are a glow-moth drifting through a dark cavern, eating golden spores and dodging falling embers. One rule learned in ten seconds — collect the light, dodge the fire — and a hundred rounds to master: spores build a combo that multiplies every point, grazing an ember (a close shave, no touch) pays a bonus, and every 25 seconds a new wave falls in a new pattern — rain, stream, fan, spiral — faster and denser than the last. Ward, Magnet and Slow-Time power-ups drop from the sky; three lives, then the light fades, and R flies you again instantly.
+**Lumen Drift** is an original arcade game: you are a glow-moth drifting through a dark cavern, eating golden spores and dodging falling embers. One rule learned in ten seconds — collect the light, dodge the fire — and a hundred rounds to master: spores build a combo that multiplies every point, grazing an ember (a close shave, no touch) pays a bonus that grows with every consecutive graze in the chain, and every 25 seconds a new wave falls in a new pattern — rain, stream, fan, spiral — faster and denser than the last. Ward, Magnet and Slow-Time power-ups drop from the sky; three lives, then the light fades, and R flies you again instantly.
 
 ## Play it
 

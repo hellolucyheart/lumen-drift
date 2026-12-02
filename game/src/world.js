@@ -53,6 +53,7 @@ export function createWorld(seed) {
     powerupTimer: 14,
     collected: 0,
     grazed: 0,
+    grazeChain: 0,
     motes: seedMotes(rng),
     moth: {
       x: FIELD.width / 2,
@@ -212,6 +213,7 @@ function hitMoth(world, audio) {
   world.comboChain = 0;
   world.combo = 1;
   world.comboTimer = 0;
+  world.grazeChain = 0;
   world.moth.invulnerable = MOTH.invulnerableSeconds;
   world.shake = 16;
   burst(world, world.moth.x, world.moth.y, '#ff5a2a', 26, 300);
@@ -289,6 +291,7 @@ export function stepWorld(world, dt, direction, audio) {
     if (world.comboTimer <= 0) {
       world.comboChain = 0;
       world.combo = 1;
+      world.grazeChain = 0;
     }
   }
 
@@ -358,9 +361,13 @@ export function stepWorld(world, dt, direction, audio) {
     if (!ember.grazed && distance < EMBER.grazeRadius + world.moth.radius && ember.y > world.moth.y - 90) {
       ember.grazed = true;
       world.grazed += 1;
-      const points = EMBER.grazePoints * world.combo;
+      world.grazeChain += 1;
+      // A graze chain pays for nerve: each consecutive shave adds 10 points on top
+      // of the combo-multiplied graze bonus, so threading embers beats hiding.
+      const points = EMBER.grazePoints * world.combo + 10 * (world.grazeChain - 1);
       world.score += points;
-      addFloater(world, world.moth.x, world.moth.y - 34, `GRAZE +${points}`, '#ff8ab0');
+      const chain = world.grazeChain > 1 ? ` x${world.grazeChain}` : '';
+      addFloater(world, world.moth.x, world.moth.y - 34, `GRAZE +${points}${chain}`, '#ff8ab0');
       soundGraze(audio);
       events |= EVENT_GRAZE;
     }
